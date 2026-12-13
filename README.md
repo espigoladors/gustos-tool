@@ -62,9 +62,9 @@ Edita `.env.local` con los valores que ha mostrado `supabase status`:
 
 | Variable | Valor en local |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | `API URL` (normalmente `http://127.0.0.1:54321`) |
-| `NEXT_PUBLIC_PUBLISHABLE_KEY` | `Publishable key` |
-| `SUPABASE_SECRET_KEY` | `Secret key` |
+| `NEXT_PUBLIC_SUPABASE_URL` | `Project URL` (normalmente `http://127.0.0.1:54321`) |
+| `NEXT_PUBLIC_PUBLISHABLE_KEY` | `Publishable`, dentro de *Authentication Keys* |
+| `SUPABASE_SECRET_KEY` | `Secret`, dentro de *Authentication Keys* |
 | `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` |
 
 > `SUPABASE_SECRET_KEY` da acceso total a la base de datos. No la publiques ni la subas a ningún repositorio.
@@ -99,7 +99,7 @@ supabase stop
 
 Con el superadministrador, en este orden:
 
-1. **Configurar el envío de emails** — `/admin/settings`, pestaña *Emails*. Sin esto no se pueden enviar invitaciones ni restablecer contraseñas. Admite SMTP, Resend o SendGrid, y tiene un botón de envío de prueba. En local, Supabase incluye un buzón de pruebas en `http://127.0.0.1:54324` (SMTP en `127.0.0.1`, puerto `54325`).
+1. **Configurar el envío de emails** — `/admin/settings`, pestaña *Emails*. Sin esto no se pueden enviar invitaciones ni restablecer contraseñas. Admite SMTP, Resend o SendGrid, y tiene un botón de envío de prueba. En local, Supabase incluye un buzón de pruebas: usa el servidor SMTP `127.0.0.1`, puerto `54325`, sin conexión segura y con cualquier contraseña (el formulario la exige, pero el buzón no la comprueba). Los mensajes no se envían de verdad: se leen en `http://127.0.0.1:54324`.
 2. **Indicar la URL pública** — `/admin/settings`, pestaña *General*. Es la dirección que llevarán los enlaces de los emails.
 3. **Definir los periodos de cuantificación** — `/admin/periods`. Cada curso tiene tres periodos (antes, durante y después de la intervención).
 4. **Crear las escuelas** — `/admin/schools`.
