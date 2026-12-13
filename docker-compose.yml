@@ -1,0 +1,30 @@
+# Aplicación web de GUSTOS en Docker.
+#
+#   docker compose --env-file .env.local up -d --build
+#
+# Lee la configuración de .env.local (cópialo de .env.local.example). La base de
+# datos no va en este fichero: es un proyecto de Supabase aparte, en Supabase Cloud
+# o autoalojado (ver README, apartado «Base de datos»).
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_PUBLISHABLE_KEY: ${NEXT_PUBLIC_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    image: gustos-web
+    restart: unless-stopped
+    ports:
+      - "${GUSTOS_PORT:-3000}:3000"
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+      NEXT_PUBLIC_PUBLISHABLE_KEY: ${NEXT_PUBLIC_PUBLISHABLE_KEY}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY}
+    extra_hosts:
+      # Permite llegar a un Supabase que corre en la propia máquina (pruebas en local).
+      - "host.docker.internal:host-gateway"

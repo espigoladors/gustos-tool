@@ -1,0 +1,217 @@
+/* globals.css — primera línea del archivo */
+@import './gustos-tokens.css';
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+
+@custom-variant dark (&:is(.dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 200 35% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 35% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 35% 17%;
+
+    --primary: 200 35% 17%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 153 46% 68%;
+    --secondary-foreground: 200 35% 17%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 153 46% 68%;
+    --accent-foreground: 200 35% 17%;
+
+    --destructive: 0 68% 63%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 200 35% 17%;
+
+    --radius: 0.5rem;
+
+    --success: 145 62% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 43 72% 55%;
+    --warning-foreground: 200 35% 17%;
+
+    --info: 214 82% 56%;
+    --info-foreground: 0 0% 100%;
+
+    --chart-1: 200 35% 17%;
+    --chart-2: 153 46% 68%;
+    --chart-3: 43 83% 82%;
+    --chart-4: 200 35% 33%;
+    --chart-5: 153 46% 80%;
+
+    --sidebar: 200 35% 17%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 153 46% 68%;
+    --sidebar-primary-foreground: 200 35% 17%;
+    --sidebar-accent: 200 35% 33%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 200 35% 25%;
+    --sidebar-ring: 153 46% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.1;
+  }
+
+  /* Visible focus indicators for keyboard navigation (WCAG AA) */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Skip link for screen readers */
+  .sr-only:focus-within {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* ── Typography hierarchy utilities ── */
+@layer utilities {
+  /* H1: page title — 24px, semibold, tight tracking */
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-gustos-primary;
+  }
+  /* H2: section inside page — 15px, semibold */
+  .section-title {
+    @apply text-[15px] font-semibold text-gustos-primary;
+  }
+  /* H3: block/card title — 14px, semibold */
+  .block-title {
+    @apply text-sm font-semibold text-gustos-gray-700;
+  }
+  /* Standard body copy */
+  .body-text {
+    @apply text-sm text-gustos-gray-700 leading-relaxed;
+  }
+  /* Captions, metadata, units */
+  .meta-text {
+    @apply text-xs font-medium text-gustos-gray-500;
+  }
+
+  /* Icon action button in table rows (MoreHorizontal triggers, etc.) */
+  .table-icon-btn {
+    @apply flex items-center justify-center p-1 rounded-md text-gustos-gray-300 hover:text-gustos-primary transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gustos-secondary disabled:opacity-50;
+  }
+
+  /* Ghost text action (resend, link-style actions in tables) */
+  .table-text-btn {
+    @apply inline-flex items-center gap-1.5 text-[12px] font-medium text-gustos-primary hover:text-gustos-secondary transition-colors duration-150 disabled:opacity-50 cursor-pointer;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --color-gustos-primary: #1C2F3C;
+  --color-gustos-secondary: #8CD1B2;
+  --color-gustos-yellow: #F5E3AE;
+  --color-gustos-blue-light: #365B73;
+  --color-gustos-green-light: #BDE5D3;
+  --color-gustos-yellow-light: #FFF5D6;
+  --color-gustos-success: #27AE60;
+  --color-gustos-warning: #E2B93B;
+  --color-gustos-error: #EB5757;
+  --color-gustos-info: #2F80ED;
+  --color-gustos-gray-900: #333333;
+  --color-gustos-gray-700: #4F4F4F;
+  --color-gustos-gray-500: #828282;
+  --color-gustos-gray-300: #BDBDBD;
+  --color-gustos-gray-200: #E0E0E0;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+}

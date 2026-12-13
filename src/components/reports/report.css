@@ -1,0 +1,397 @@
+/* ─── Paleta específica del informe ──────────────────────────────────────── */
+:root {
+  --report-primary:        #0E2D3C;
+  --report-primary-dark:   #0B2D3B;
+  --report-blue-deep:      #315D74;
+  --report-blue-deep-2:    #345D74;
+  --report-header-bg:      #E4EBEF;
+  --report-band-blue:      #315D74;
+  --report-kpi-bg:         #D5ECDE;
+  --report-impact-bg:      #FEF3CE;
+  --report-badge-green:    #B1DDCC;
+  --report-bar-track:      #E4EBEF;
+  --report-bar-fill:       #315D74;
+  --report-divider:        #D7D8D7;
+  --report-text-muted:     #777B7D;
+  --report-text-on-bar:    #E4EBEF;
+}
+
+/* ─── Página A4 ───────────────────────────────────────────────────────────── */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report-page { page-break-after: always; }
+  .report-page:last-child { page-break-after: auto; }
+  /* Ocultar todo lo que no sea el informe (cookie banner, toasts, overlays) */
+  body > *:not(.report-wrapper) { display: none !important; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+.report-page {
+  width: 210mm;
+  min-height: 297mm;
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+/* ─── Superíndices/subíndices ─────────────────────────────────────────────── */
+sup, sub {
+  font-size: 0.6em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+
+/* ─── Cabecera escuela (p.1) ──────────────────────────────────────────────── */
+.report-header {
+  width: 100%;
+  background: var(--report-header-bg);
+  padding: 14mm 11mm 12mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.report-header__subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--report-blue-deep);
+  margin-bottom: 4px;
+}
+.report-header__name {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--report-primary);
+  line-height: 1.1;
+  max-width: 130mm;
+}
+.report-header__logo {
+  height: 18mm;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ─── Franja azul período ─────────────────────────────────────────────────── */
+.report-band {
+  width: 100%;
+  background: var(--report-band-blue);
+  padding: 0 0 0 11mm;
+  min-height: 11mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;   /* centra todos por defecto */
+}
+.report-band__text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+  flex: 1;
+  padding-right: 6mm;
+  /* SIN display:flex — los espacios entre nodos de texto inline se preservan */
+}
+.report-band__text strong {
+  font-weight: 600;
+}
+.report-band__badge {
+  background: var(--report-badge-green);
+  padding: 0 12mm;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--report-blue-deep);
+  white-space: nowrap;
+  flex-shrink: 0;
+  flex-grow: 0;
+  align-self: stretch;   /* solo el badge se estira al alto completo */
+  display: flex;
+  align-items: center;
+}
+
+/* ─── Subsubtítulo metadatos ──────────────────────────────────────────────── */
+.report-meta {
+  padding: 3mm 11mm 4mm;
+  font-size: 11px;
+  color: var(--report-blue-deep);
+  border-bottom: 0.5px solid var(--report-divider);
+}
+.report-meta strong { font-weight: 600; }
+
+/* ─── Bloque KPIs ─────────────────────────────────────────────────────────── */
+.report-kpi {
+  margin: 6mm 7mm;
+  background: var(--report-kpi-bg);
+  border-radius: 8px;
+  padding: 9mm 8mm 6mm;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8mm;
+}
+
+/* Etiqueta izquierda */
+.report-kpi__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--report-primary);
+  line-height: 1.3;
+  flex-shrink: 0;
+  width: 24mm;
+  align-self: center;
+}
+
+/* Contenedor de las dos filas (números + subtítulos) — sin separador lateral */
+.report-kpi__kpis {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Fila de números: todos en el mismo contexto flex → misma alineación garantizada */
+.report-kpi__row-nums {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+/* Fila de subtítulos: bajo los números, sin afectar su posición */
+.report-kpi__row-subs {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding-top: 1px;
+}
+
+/* Columna individual (usada en ambas filas) — sin separadores entre columnas */
+.report-kpi__col {
+  flex: 1;
+  text-align: center;
+  padding: 0 3.5mm;
+}
+
+/* Número grande */
+.report-kpi__number {
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--report-blue-deep);
+  line-height: 1;
+  display: block;
+}
+.report-kpi__number .kpi-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--report-primary-dark);
+  vertical-align: baseline;
+  margin-left: 2px;
+}
+
+/* Subtítulo */
+.report-kpi__sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--report-text-muted);
+  line-height: 1.35;
+  display: block;
+}
+
+/* ─── Tabla de impactos ───────────────────────────────────────────────────── */
+.report-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--report-primary);
+  margin: 5mm 11mm 2mm;
+}
+.report-impact {
+  margin: 0 7mm;
+  background: var(--report-impact-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.report-impact__row {
+  display: grid;
+  grid-template-columns: 28mm 1fr auto;
+  align-items: center;
+  min-height: 8mm;
+  padding: 2mm 5mm;
+}
+.report-impact__row--divider {
+  border-top: 1px solid var(--report-divider);
+}
+.report-impact__cat {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--report-blue-deep-2);
+}
+.report-impact__metric {
+  font-size: 11px;
+  color: var(--report-text-muted);
+  padding: 0 3mm;
+}
+.report-impact__value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--report-blue-deep);
+  text-align: right;
+  white-space: nowrap;
+}
+.report-impact__value span {
+  font-size: 11px;
+}
+
+/* ─── Notas al pie ────────────────────────────────────────────────────────── */
+.report-footnotes {
+  margin: 2mm 11mm 0;
+  font-size: 8px;
+  color: var(--report-text-muted);
+  line-height: 1.5;
+}
+.report-footnotes p { margin-bottom: 1mm; }
+.report-footnotes strong { font-weight: 600; }
+
+/* ─── Barras de causas ────────────────────────────────────────────────────── */
+.report-causes {
+  padding: 0 11mm;
+}
+.report-cause {
+  margin-bottom: 3.5mm;
+}
+.report-cause__label {
+  font-size: 11px;
+  color: var(--report-blue-deep-2);
+  margin-bottom: 1mm;
+}
+.report-cause__track {
+  width: 100%;
+  height: 5mm;
+  background: var(--report-bar-track);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.report-cause__fill {
+  height: 100%;
+  background: var(--report-bar-fill);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+  min-width: 24px;
+}
+.report-cause__pct {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--report-text-on-bar);
+}
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+.report-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 0.5px solid var(--report-divider);
+  padding: 1.5mm 11mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.report-footer__text {
+  font-size: 8px;
+  color: var(--report-text-muted);
+}
+.report-footer__page {
+  font-size: 11px;
+  color: var(--report-blue-deep);
+}
+
+/* ─── Cabecera compacta p.2 ───────────────────────────────────────────────── */
+.report-compact-header {
+  width: 100%;
+  background: var(--report-header-bg);
+  padding: 9mm 11mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.report-compact-header__text {
+  font-size: 15px;
+  color: var(--report-blue-deep);
+}
+.report-compact-header__text strong {
+  font-weight: 700;
+  color: var(--report-primary);
+}
+.report-compact-header__logo {
+  height: 13mm;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ─── Ranking de alimentos ────────────────────────────────────────────────── */
+/* Barras proporcionales a los kg desperdiciados, mismo lenguaje visual que las
+   causas. El valor va FUERA de la barra: con barras cortas el texto
+   "8,8 kg (12,3 %)" no cabría dentro y quedaría recortado. */
+.report-foods {
+  padding: 0 11mm;
+  margin-top: 1mm;
+}
+.report-foods-hint {
+  padding: 0 11mm;
+  margin-top: 1mm;
+  font-size: 9px;
+  color: var(--report-blue-deep);
+  line-height: 1.4;
+}
+.report-food {
+  margin-bottom: 2.6mm;
+}
+.report-food__label {
+  font-size: 10.5px;
+  color: var(--report-blue-deep-2);
+  margin-bottom: 0.8mm;
+}
+.report-food__course {
+  color: var(--report-blue-deep);
+  font-size: 9px;
+  margin-left: 2mm;
+}
+.report-food__row {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+.report-food__track {
+  flex: 1;
+  height: 4.2mm;
+  background: var(--report-bar-track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.report-food__fill {
+  height: 100%;
+  background: var(--report-bar-fill);
+  border-radius: 3px;
+}
+.report-food__value {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--report-primary);
+  white-space: nowrap;
+  width: 34mm;
+  text-align: right;
+}

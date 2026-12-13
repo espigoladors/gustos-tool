@@ -1,0 +1,133 @@
+/* ============================================
+   GUSTOS — Design Tokens
+   Basado en GUSTOS UI Style Guidelines v1
+   Usar en globals.css o importar en layout.tsx
+   ============================================ */
+
+:root {
+
+  /* ---- BRAND COLORS ---- */
+  --color-primary:       #1C2F3C;   /* Fondo hero, nav, footer */
+  --color-secondary:     #8CD1B2;   /* CTA, acentos, links activos */
+  --color-yellow:        #F5E3AE;   /* Fondos de secciones cálidas, stats strip */
+  --color-blue-light:    #365B73;   /* Fondos secundarios oscuros, hover en primary */
+  --color-green-light:   #BDE5D3;   /* Badges, chips, step numbers */
+  --color-yellow-light:  #FFF5D6;   /* Pills, tags, fondos muy suaves */
+
+  /* ---- STATE COLORS ---- */
+  --color-info:          #2F80ED;
+  --color-success:       #27AE60;
+  --color-warning:       #E2B93B;
+  --color-error:         #EB5757;
+
+  /* ---- NEUTRALS ---- */
+  --color-black-1:       #000000;
+  --color-black-2:       #1D1D1D;
+  --color-black-3:       #282828;
+  --color-white:         #FFFFFF;
+
+  --color-gray-1:        #333333;
+  --color-gray-2:        #4F4F4F;
+  --color-gray-3:        #828282;
+  --color-gray-4:        #BDBDBD;
+  --color-gray-5:        #E0E0E0;
+
+  /* ---- TYPOGRAPHY ---- */
+  --font-family:         'Inter', sans-serif;   /* Google Fonts */
+
+  --font-size-h1:        56px;
+  --font-size-h2:        48px;
+  --font-size-h3:        40px;
+  --font-size-h4:        32px;
+  --font-size-h5:        24px;
+  --font-size-h6:        20px;
+
+  --line-height-h1:      61.6px;
+  --line-height-h2:      52.8px;
+  --line-height-h3:      44px;
+  --line-height-h4:      35.2px;
+  --line-height-h5:      26.4px;
+  --line-height-h6:      22px;
+
+  --font-size-body-lg:   20px;   /* Large Text */
+  --font-size-body-md:   18px;   /* Medium Text */
+  --font-size-body-base: 16px;   /* Normal Text */
+  --font-size-body-sm:   14px;   /* Small Text */
+
+  --line-height-body-lg:   28px;
+  --line-height-body-md:   25.2px;
+  --line-height-body-base: 22.4px;
+  --line-height-body-sm:   19.6px;
+
+  --font-weight-regular:   400;
+  --font-weight-bold:      500;
+
+  /* ---- SPACING (8px base grid) ---- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* ---- BORDER RADIUS ---- */
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 999px;
+
+  /* ---- BORDERS ---- */
+  --border-default:  0.5px solid var(--color-gray-5);
+  --border-hover:    0.5px solid var(--color-secondary);
+  --border-focus:    1.5px solid var(--color-secondary);
+
+  /* ---- BUTTONS ---- */
+  /* Padding: top/bottom = 1× font-size, left/right = 5× font-size */
+  --btn-padding-y:   10px;      /* 1 × 14px base */
+  --btn-padding-x:   24px;      /* ~5 × font — ajustar por tamaño */
+  --btn-font-size:   14px;
+  --btn-font-weight: var(--font-weight-bold);
+  --btn-radius:      var(--radius-md);
+
+  /* ---- INPUTS ---- */
+  /* Padding: top/bottom = 1× font-size, left/right = 2× font-size */
+  --input-padding-y: 10px;
+  --input-padding-x: 16px;
+  --input-font-size: 14px;
+  --input-radius:    var(--radius-md);
+  --input-border:    var(--border-default);
+
+  /* ---- SHADOWS ---- */
+  --shadow-card:  0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* ---- TRANSITIONS ---- */
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+
+}
+
+/* ============================================
+   TOKENS SEMÁNTICOS — aliases de uso frecuente
+   ============================================ */
+:root {
+  --bg-page:         var(--color-white);
+  --bg-surface:      #F8F9FA;              /* Fondo de cards, secciones alternas */
+  --bg-dark:         var(--color-primary); /* Hero, nav, footer */
+  --bg-accent:       var(--color-yellow);  /* Stats strip, secciones cálidas */
+
+  --text-primary:    var(--color-gray-1);
+  --text-secondary:  var(--color-gray-3);
+  --text-on-dark:    var(--color-white);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.65);
+  --text-accent:     var(--color-secondary);
+
+  --cta-bg:          var(--color-secondary);
+  --cta-color:       var(--color-primary);
+  --cta-hover-bg:    var(--color-green-light);
+}
