@@ -1,19 +1,11 @@
-import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getExportDataFiltered } from "@/app/actions/export";
 import { listAllIngredientsForDropdowns } from "@/app/actions/ingredients";
 import { buildReportData } from "@/lib/reports/build-report-data";
 import { ReportPage1, ReportPage2 } from "@/components/reports/ReportPage1";
+import { inter } from "@/lib/fonts";
 import "@/components/reports/report.css";
-
-// Inter se carga aquí para que esté disponible en la preview y en el PDF de Puppeteer
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 async function loadMessages(locale: string) {
   const candidates = [locale, "es"];

@@ -33,7 +33,7 @@
   --color-gray-5:        #E0E0E0;
 
   /* ---- TYPOGRAPHY ---- */
-  --font-family:         'Inter', sans-serif;   /* Google Fonts */
+  --font-family:         'Inter', sans-serif;   /* fichero local: src/lib/fonts */
 
   --font-size-h1:        56px;
   --font-size-h2:        48px;

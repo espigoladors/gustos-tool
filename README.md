@@ -169,7 +169,7 @@ Ten en cuenta que:
 
 - Las variables `NEXT_PUBLIC_*` se incrustan al construir la imagen. Si cambias alguna, hay que reconstruir con `--build`.
 - La imagen incluye Chromium para generar los informes PDF.
-- La construcción necesita conexión a internet (dependencias y tipografía).
+- La construcción necesita conexión a internet para descargar las dependencias.
 - La URL de Supabase tiene que ser accesible tanto desde el navegador de los usuarios como desde el contenedor. Con un dominio público no hay que hacer nada. Para probar la imagen contra el Supabase local de tu máquina, usa `http://host.docker.internal:54321` como `NEXT_PUBLIC_SUPABASE_URL` (y asegúrate de que tu sistema resuelve ese nombre).
 
 **Opción B — Vercel**
@@ -216,7 +216,6 @@ Si cambias el esquema, añade una migración nueva con `supabase migration new <
 ## Servicios externos
 
 - **Código postal:** el formulario de escuelas consulta `api.zippopotam.us` para proponer la ciudad. Si no responde, se escribe a mano.
-- **Tipografía:** Inter se descarga de Google Fonts al compilar; después se sirve desde la propia aplicación.
 
 ---
 
