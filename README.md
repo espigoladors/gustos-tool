@@ -93,6 +93,8 @@ Para parar Supabase cuando termines (los datos se conservan):
 supabase stop
 ```
 
+> Si al descargar un informe PDF aparece un error de Chromium, instálalo a mano con `pnpm exec puppeteer browsers install chrome`. Normalmente lo descarga `pnpm install`.
+
 ---
 
 ## Primeros pasos dentro de la plataforma
@@ -134,6 +136,7 @@ Estos textos no constituyen asesoramiento jurídico. Adáptalos con quien lleve 
 2. Aplica el esquema desde la carpeta del repositorio:
 
    ```bash
+   supabase login
    supabase link --project-ref <referencia-de-tu-proyecto>
    supabase db push
    ```
@@ -151,7 +154,7 @@ supabase db push --db-url "postgresql://postgres:<contraseña>@<servidor>:5432/p
 
 (En versiones recientes de la CLI, `--db-url` se sustituye por `--remote="<cadena de conexión>"`.)
 
-En su fichero `.env`, pon `DISABLE_SIGNUP=true`.
+En su fichero `.env`, pon `DISABLE_SIGNUP=true`. Como claves de la aplicación sirven las de ese mismo fichero: `ANON_KEY` va en `NEXT_PUBLIC_PUBLISHABLE_KEY` y `SERVICE_ROLE_KEY` en `SUPABASE_SECRET_KEY`.
 
 En ambos casos, crea después el primer superadministrador con `node scripts/create-superadmin.mjs`, con `.env.local` apuntando a ese Supabase.
 
@@ -177,8 +180,18 @@ Ten en cuenta que:
 **Opción B — Vercel**
 
 1. Importa tu fork en [vercel.com/new](https://vercel.com/new); detecta Next.js automáticamente.
-2. Añade las variables de entorno de `.env.local.example`, incluida `PUPPETEER_SKIP_DOWNLOAD=true`.
+2. Añade las variables de entorno de `.env.local.example` y, además, `PUPPETEER_SKIP_DOWNLOAD=true`.
 3. Despliega. En Vercel los PDF se generan con `@sparticuz/chromium`, ya incluido.
+
+### Actualizar a una versión nueva
+
+```bash
+git pull
+supabase db push                                    # aplica las migraciones nuevas, si las hay
+docker compose --env-file .env.local up -d --build  # si usas Docker
+```
+
+Haz antes una copia de seguridad de la base de datos.
 
 ---
 
@@ -191,7 +204,7 @@ Ten en cuenta que:
 | `SUPABASE_SECRET_KEY` | solo servidor | Clave secreta; se salta la RLS. Nunca debe llegar al navegador |
 | `NEXT_PUBLIC_APP_URL` | servidor | URL de la aplicación, usada si no se ha indicado otra en `/admin/settings` |
 | `NEXT_PUBLIC_SITE_URL` | servidor | Alternativa a la anterior |
-| `PUPPETEER_SKIP_DOWNLOAD` | instalación | `true` evita descargar el Chromium de Puppeteer |
+| `PUPPETEER_SKIP_DOWNLOAD` | instalación (solo Vercel) | `true` evita descargar el Chromium de Puppeteer, que allí no se usa |
 | `PUPPETEER_EXECUTABLE_PATH` | servidor | Ruta a un Chromium del sistema para los PDF. La imagen de Docker ya la define |
 
 La configuración del correo no va en variables de entorno: se guarda en la base de datos desde `/admin/settings`.
