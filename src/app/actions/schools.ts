@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { createServiceClient } from "@/lib/supabase/service";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createInvitation } from "@/app/actions/invitations";
@@ -61,14 +60,10 @@ export async function createSchool(
     return { success: false, error: error.message };
   }
 
-  // Create storage folders
-  const folderResult = await createStorageFolders(data.id, data.name);
-  if (!folderResult.success) {
-    // School created but storage failed — not fatal, log and continue
-    console.error("Storage folder creation failed:", folderResult.error);
-  }
-
-  // Update school with storage_path
+  // Ruta de la escuela en el bucket "schools". No hace falta crear las carpetas
+  // (fotos/, logo/, documentos/): Storage no tiene carpetas reales, aparecen solas
+  // al subir el primer fichero. Antes se subían ficheros ".keep" vacíos, pero el
+  // bucket solo admite imágenes y PDF y los rechazaba siempre.
   const storagePath = `schools/${slugify(data.name)}_${data.id}`;
   await supabase
     .from("schools")
@@ -277,36 +272,5 @@ export async function inviteSchoolUser(
 
   revalidatePath(`/admin/schools/${parsed.data.school_id}`);
   revalidatePath("/admin/users");
-  return { success: true, data: undefined };
-}
-
-export async function createStorageFolders(
-  schoolId: string,
-  schoolName: string
-): Promise<ActionResult> {
-  const admin = createAdminClient();
-  const basePath = `schools/${slugify(schoolName)}_${schoolId}`;
-
-  // Supabase Storage needs a file to create "folders"
-  // We upload empty .keep files to establish the folder structure
-  const folders = [
-    `${basePath}/fotos/.keep`,
-    `${basePath}/logo/.keep`,
-    `${basePath}/documentos/.keep`,
-  ];
-
-  for (const path of folders) {
-    const { error } = await admin.storage
-      .from("schools")
-      .upload(path, new Uint8Array(0), {
-        contentType: "application/octet-stream",
-        upsert: true,
-      });
-
-    if (error) {
-      return { success: false, error: `Failed to create ${path}: ${error.message}` };
-    }
-  }
-
   return { success: true, data: undefined };
 }

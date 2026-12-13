@@ -227,7 +227,7 @@ function slugify(text: string): string {
 /**
  * Devuelve el `storage_path` de la escuela (carpeta base en el bucket "schools").
  * Si la columna está vacía, computa el fallback `schools/{slug}_{id}` (misma
- * convención que `createStorageFolders`) y la backfillea. Valida pertenencia.
+ * convención que `createSchool`) y la backfillea. Valida pertenencia.
  *
  * Lo consume el wizard para subir las fotos DIRECTAMENTE desde el navegador a
  * Supabase Storage (los `File` ya no pasan por el Server Action: el body de las

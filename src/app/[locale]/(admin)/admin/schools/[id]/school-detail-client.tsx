@@ -406,7 +406,9 @@ function PeriodFormDialog({
               onValueChange={(val) => setPeriodType(val as PeriodType)}
             >
               <SelectTrigger className="w-full">
-                <SelectValue />
+                <SelectValue>
+                  {(value) => (value ? td(`period_${value as PeriodType}`) : null)}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {PERIOD_TYPES.map((pt) => (
