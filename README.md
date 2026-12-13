@@ -226,6 +226,8 @@ El almacenamiento usa tres buckets: `schools` (fotos, logo y documentos de cada 
 
 Si cambias el esquema, añade una migración nueva con `supabase migration new <nombre>`.
 
+Algunos comentarios del código citan una «migración» con número (por ejemplo, «migración 039»). Se refieren al historial de desarrollo anterior a esta publicación, que está consolidado en la migración inicial: no son ficheros que falten.
+
 ---
 
 ## Servicios externos
