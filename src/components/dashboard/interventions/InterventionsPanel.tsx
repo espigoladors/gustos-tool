@@ -120,7 +120,7 @@ export function InterventionsPanel({ interventions, types }: Props) {
                   <ul className="mt-1 list-disc list-inside space-y-0.5">
                     {warning.overlapping.map((o, i) => (
                       <li key={i}>
-                        "{o.name}" ({o.start_date.slice(5).replace("-", "/")} → {o.end_date.slice(5).replace("-", "/")})
+                        “{o.name}” ({o.start_date.slice(5).replace("-", "/")} → {o.end_date.slice(5).replace("-", "/")})
                       </li>
                     ))}
                   </ul>

@@ -149,6 +149,8 @@ Sigue la [guía oficial de autoalojamiento](https://supabase.com/docs/guides/sel
 supabase db push --db-url "postgresql://postgres:<contraseña>@<servidor>:5432/postgres"
 ```
 
+(En versiones recientes de la CLI, `--db-url` se sustituye por `--remote="<cadena de conexión>"`.)
+
 En su fichero `.env`, pon `DISABLE_SIGNUP=true`.
 
 En ambos casos, crea después el primer superadministrador con `node scripts/create-superadmin.mjs`, con `.env.local` apuntando a ese Supabase.

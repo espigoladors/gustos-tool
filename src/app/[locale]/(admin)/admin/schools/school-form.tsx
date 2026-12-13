@@ -283,7 +283,11 @@ export function SchoolForm({ school }: SchoolFormProps) {
           render={({ field }) => (
             <Select value={field.value} onValueChange={field.onChange}>
               <SelectTrigger id="language" className="w-full">
-                <SelectValue />
+                <SelectValue>
+                  {(value) =>
+                    value ? t(`language_${value as "es" | "ca" | "eu" | "en"}`) : null
+                  }
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="es">{t("language_es")}</SelectItem>

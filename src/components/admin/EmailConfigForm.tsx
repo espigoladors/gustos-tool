@@ -59,8 +59,8 @@ export function EmailConfigForm({ initialData }: EmailConfigFormProps) {
     watch,
     control,
     formState: { errors },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } = useForm<FormData>({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodV4Resolver(schema) as any,
     defaultValues: {
       contact_to_email: initialData?.contact_to_email ?? "",

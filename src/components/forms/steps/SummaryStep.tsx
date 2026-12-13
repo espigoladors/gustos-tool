@@ -237,7 +237,7 @@ export function SummaryStep({ ingredientsData = [] }: { ingredientsData?: Ingred
                         <>
                           {mainName}
                           {secName && <span className="text-muted-foreground"> · {secName}</span>}
-                          {foodName && <span className="ml-1 text-xs italic text-muted-foreground">"{foodName}"</span>}
+                          {foodName && <span className="ml-1 text-xs italic text-muted-foreground">“{foodName}”</span>}
                           {portion && <span className="ml-2 text-xs text-muted-foreground">({portion})</span>}
                         </>
                       ) : "—"}
