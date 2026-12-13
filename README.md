@@ -128,6 +128,16 @@ Estos textos no constituyen asesoramiento jurídico. Adáptalos con quien lleve 
 
 ## Puesta en producción
 
+Montar GUSTOS en un servidor son cinco pasos, en este orden:
+
+1. **Tener un Supabase** propio: en Supabase Cloud o instalado en tu servidor.
+2. **Crear en él la base de datos** con `supabase db push`. Ese comando ejecuta los dos ficheros de `supabase/migrations/`: crea todas las tablas, las reglas de seguridad y los espacios de almacenamiento, y carga los catálogos. La base de datos queda completa y vacía de escuelas y usuarios.
+3. **Rellenar `.env.local`** con la dirección y las claves de ese Supabase y con la dirección pública de tu instalación.
+4. **Crear el primer superadministrador** con el script.
+5. **Levantar la aplicación web**, con Docker o en Vercel.
+
+Los pasos 2 y 4 se hacen con la CLI de Supabase y con Node, que no tienen por qué estar en el servidor: puedes ejecutarlos desde tu propio ordenador, con el repositorio descargado, apuntando al Supabase del servidor.
+
 ### Base de datos
 
 **Opción A — Supabase Cloud**
@@ -156,17 +166,38 @@ supabase db push --db-url "postgresql://postgres:<contraseña>@<servidor>:5432/p
 
 En su fichero `.env`, pon `DISABLE_SIGNUP=true`. Como claves de la aplicación sirven las de ese mismo fichero: `ANON_KEY` va en `NEXT_PUBLIC_PUBLISHABLE_KEY` y `SERVICE_ROLE_KEY` en `SUPABASE_SECRET_KEY`.
 
-En ambos casos, crea después el primer superadministrador con `node scripts/create-superadmin.mjs`, con `.env.local` apuntando a ese Supabase.
+La cadena de conexión es la de la base de datos PostgreSQL de tu Supabase. El comando tiene que poder llegar a ese puerto: ejecútalo en el propio servidor o a través de una conexión segura (por ejemplo, un túnel SSH).
+
+**Comprobar que ha funcionado**
+
+En el panel de Supabase (*Table Editor*) deben aparecer las tablas (`schools`, `profiles`, `daily_records`…), y `ingredients_main` debe tener 23 filas. En *Storage* deben existir los espacios `schools`, `library` y `help`.
+
+Si algo sale mal en una base de datos recién creada y quieres repetirlo, lo más limpio es partir de un proyecto o una base de datos nuevos y volver a ejecutar `supabase db push`.
+
+### Primer superadministrador
+
+Con `.env.local` apuntando al Supabase de producción (paso 3), ejecuta en un ordenador que tenga Node y el repositorio con las dependencias instaladas (`pnpm install`):
+
+```bash
+node scripts/create-superadmin.mjs tu@email.com "Tu nombre"
+```
+
+No hace falta que sea el servidor: el script solo se conecta a Supabase para crear el usuario. Se ejecuta una única vez.
 
 ### Aplicación web
 
 **Opción A — Docker en un servidor propio**
 
-Con `.env.local` rellenado con la URL pública de tu Supabase y la de tu dominio:
+En el servidor solo hacen falta Git y Docker. Descarga el repositorio, crea `.env.local` con la URL pública de tu Supabase, sus claves y la URL de tu dominio, y construye y arranca la aplicación:
 
 ```bash
+git clone https://github.com/espigoladors/gustos-tool.git
+cd gustos-tool
+cp .env.local.example .env.local   # y edítalo
 docker compose --env-file .env.local up -d --build
 ```
+
+Docker construye la imagen a partir del código: no descarga nada ya hecho ni trae datos de ninguna otra instalación.
 
 La aplicación queda en el puerto 3000 (se cambia con la variable `GUSTOS_PORT`). Delante debe ir un proxy inverso con HTTPS (Caddy, nginx, Traefik…).
 
@@ -213,12 +244,22 @@ La configuración del correo no va en variables de entorno: se guarda en la base
 
 ## Base de datos
 
-El esquema está en `supabase/migrations/`:
+El repositorio no contiene una copia de ninguna base de datos, sino las instrucciones para construirla. Son dos ficheros SQL en `supabase/migrations/` que cualquier instalación ejecuta sobre una base de datos vacía:
 
 | Fichero | Contenido |
 | --- | --- |
 | `20260101000000_initial_schema.sql` | Tablas, funciones, triggers, seguridad por filas, buckets de almacenamiento y sus políticas |
 | `20260101000100_catalog_data.sql` | Catálogo de ingredientes (en español, catalán, euskera e inglés) y tipos de intervención |
+
+Cómo se ejecutan, según el caso:
+
+| Situación | Comando |
+| --- | --- |
+| Supabase local en tu máquina, primera vez | `supabase start` |
+| Supabase local, volver a empezar desde cero (borra lo que hayas metido) | `supabase db reset` |
+| Supabase Cloud o autoalojado | `supabase db push` |
+
+El resultado es siempre el mismo: la estructura completa, los catálogos cargados y todo lo demás vacío. Las escuelas, los usuarios y los registros los crea después cada instalación desde la propia aplicación.
 
 Todas las tablas tienen Row Level Security: una escuela no puede ver los datos de otra. Hay dos roles: `superadmin` (gestiona toda la plataforma) y `school` (usuario de un centro).
 
