@@ -17,7 +17,7 @@ Este repositorio contiene el código y el esquema de la base de datos, sin datos
 | --- | --- |
 | Ejecutar la aplicación | [Node.js](https://nodejs.org/) 20 o superior y [pnpm](https://pnpm.io/installation) 10 |
 | La base de datos en tu máquina | [Docker](https://docs.docker.com/get-docker/) y la [CLI de Supabase](https://supabase.com/docs/guides/cli/getting-started) |
-| Desplegar la aplicación en un servidor propio | Docker (con Docker Compose) |
+| Desplegar la aplicación en un servidor propio | Docker (con Docker Compose), o Node y un Chromium del sistema |
 
 La aplicación tiene dos piezas:
 
@@ -134,7 +134,7 @@ Montar GUSTOS en un servidor son cinco pasos, en este orden:
 2. **Crear en él la base de datos** con `supabase db push`. Ese comando ejecuta los dos ficheros de `supabase/migrations/`: crea todas las tablas, las reglas de seguridad y los espacios de almacenamiento, y carga los catálogos. La base de datos queda completa y vacía de escuelas y usuarios.
 3. **Rellenar `.env.local`** con la dirección y las claves de ese Supabase y con la dirección pública de tu instalación.
 4. **Crear el primer superadministrador** con el script.
-5. **Levantar la aplicación web**, con Docker o en Vercel.
+5. **Levantar la aplicación web**: con Docker, con Node directamente o en Vercel.
 
 Los pasos 2 y 4 se hacen con la CLI de Supabase y con Node, que no tienen por qué estar en el servidor: puedes ejecutarlos desde tu propio ordenador, con el repositorio descargado, apuntando al Supabase del servidor.
 
@@ -208,7 +208,43 @@ Ten en cuenta que:
 - La construcción necesita conexión a internet para descargar las dependencias.
 - La URL de Supabase tiene que ser accesible tanto desde el navegador de los usuarios como desde el contenedor. Con un dominio público no hay que hacer nada. Para probar la imagen contra el Supabase local de tu máquina, usa `http://host.docker.internal:54321` como `NEXT_PUBLIC_SUPABASE_URL` (y asegúrate de que tu sistema resuelve ese nombre).
 
-**Opción B — Vercel**
+**Opción B — Servidor propio con Node, sin Docker**
+
+Si prefieres no usar Docker, la aplicación se ejecuta directamente con Node. En el servidor hacen falta Node 20 o superior, pnpm y un Chromium instalado con el gestor de paquetes del sistema (lo usa el informe PDF).
+
+1. Descarga el código, crea `.env.local` y compila:
+
+   ```bash
+   git clone https://github.com/espigoladors/gustos-tool.git
+   cd gustos-tool
+   cp .env.local.example .env.local   # y edítalo
+   pnpm install
+   pnpm build
+   ```
+
+2. Copia los ficheros estáticos junto al servidor compilado. Hay que repetirlo después de cada `pnpm build`:
+
+   ```bash
+   cp -R .next/static .next/standalone/.next/static
+   cp -R public/. .next/standalone/public/
+   ```
+
+3. Arranca el servidor, cargando las variables de `.env.local` e indicando dónde está Chromium:
+
+   ```bash
+   set -a; . ./.env.local; set +a
+   PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium PORT=3000 node .next/standalone/server.js
+   ```
+
+Ten en cuenta que:
+
+- La ruta de Chromium depende del sistema (`/usr/bin/chromium`, `/usr/bin/chromium-browser`…). Sin esa variable, la descarga de informes PDF falla.
+- Para que los PDF muestren bien todos los caracteres, instala también fuentes básicas del sistema (en Debian o Ubuntu, `fonts-liberation` y `fonts-dejavu-core`).
+- El servidor se arranca con `node .next/standalone/server.js`, no con `pnpm start`.
+- Ese comando se queda en primer plano. Para que siga en marcha y arranque con el servidor, gestiónalo con systemd, pm2 o similar.
+- Igual que con Docker, delante debe ir un proxy inverso con HTTPS, y si cambias una variable `NEXT_PUBLIC_*` hay que volver a compilar.
+
+**Opción C — Vercel**
 
 1. Importa tu fork en [vercel.com/new](https://vercel.com/new); detecta Next.js automáticamente.
 2. Añade las variables de entorno de `.env.local.example` y, además, `PUPPETEER_SKIP_DOWNLOAD=true`.
@@ -221,6 +257,8 @@ git pull
 supabase db push                                    # aplica las migraciones nuevas, si las hay
 docker compose --env-file .env.local up -d --build  # si usas Docker
 ```
+
+Si la ejecutas con Node sin Docker, tras `git pull` repite `pnpm install`, `pnpm build` y la copia de ficheros estáticos, y reinicia el servidor.
 
 Haz antes una copia de seguridad de la base de datos.
 
