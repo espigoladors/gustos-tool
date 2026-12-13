@@ -108,6 +108,22 @@ Con el superadministrador, en este orden:
 
 ---
 
+## Antes de abrirla al público: textos legales
+
+La política de privacidad, los términos de uso y la política de cookies que trae el código son los del proyecto GUSTOS original. Nombran como responsable del tratamiento de datos al consorcio del proyecto, coordinado por Espigoladors, y dan como contacto `hola@espigoladors.cat`.
+
+**Si montas tu propia instalación, tienes que sustituirlos por los tuyos.** Quien responde de los datos personales de tus usuarios es tu organización, no el proyecto original, y las personas invitadas aceptan expresamente esos textos al crear su cuenta.
+
+Qué revisar:
+
+- **Los textos**, en los cuatro ficheros de `src/messages/` (`es.json`, `ca.json`, `eu.json`, `en.json`), dentro de los apartados `legal` y `cookies`: responsable del tratamiento, finalidad, base jurídica, plazos de conservación, encargados del tratamiento y dirección de contacto para ejercer derechos.
+- **Las páginas** que los muestran: `/privacy-policy`, `/terms` y `/cookies`.
+- **El pie de página y la portada**, que muestran los logotipos y nombres de los socios del proyecto original.
+
+Estos textos no constituyen asesoramiento jurídico. Adáptalos con quien lleve la protección de datos en tu organización, sobre todo si vas a tratar datos de centros escolares.
+
+---
+
 ## Puesta en producción
 
 ### Base de datos
